@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>猜数字游戏 · 杨锦瑞的技能展示</title>
+    <style>
+        :root {
+            --bg: #1a1a2e;
+            --card: #16213e;
+            --accent: #e94560;
+            --gold: #f5c518;
+            --text: #eee;
+            --text-light: #aaa;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* 背景粒子 */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--accent);
+            animation: floatUp 4s infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            20% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        /* 主容器 */
+        .container {
+            position: relative;
+            z-index: 1;
+            background: var(--card);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            max-width: 440px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+        }
+
+        .back-link {
+            position: absolute;
+            top: 1rem;
+            left: 1.2rem;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover { color: #fff; }
+
+        .game-icon {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 1.6rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .subtitle {
+            color: var(--text-light);
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .range-info {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            padding: 0.6rem 1rem;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .range-info span {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        /* 输入区域 */
+        .input-group {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        input[type="number"] {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            border: 2px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-size: 1.1rem;
+            outline: none;
+            text-align: center;
+            transition: border-color 0.3s;
+            font-family: inherit;
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--accent);
+        }
+
+        input[type="number"]::placeholder {
+            color: #555;
+        }
+
+        /* 去掉数字输入框的箭头 */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .btn-guess {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .btn-guess:hover {
+            background: #ff5a7a;
+            transform: scale(1.03);
+        }
+
+        .btn-guess:active {
+            transform: scale(0.97);
+        }
+
+        .btn-reset {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            margin-top: 0.5rem;
+            width: 100%;
+        }
+
+        .btn-reset:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* 提示信息 */
+        .message {
+            min-height: 2.5rem;
+            line-height: 2.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+            transition: all 0.3s;
+        }
+
+        .message.hint { color: #ffb347; }
+        .message.success { color: #4cff4c; font-size: 1.1rem; }
+        .message.error { color: #ff4444; }
+
+        /* 历史猜测 */
+        .history {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            justify-content: center;
+            margin: 0.8rem 0;
+            min-height: 2rem;
+        }
+
+        .history-tag {
+            background: rgba(255,255,255,0.08);
+            color: var(--text-light);
+            padding: 0.25rem 0.65rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            animation: popIn 0.3s ease;
+        }
+
+        .history-tag.high { border: 1px solid #ff6b6b; color: #ff6b6b; }
+        .history-tag.low { border: 1px solid #4ecdc4; color: #4ecdc4; }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            70% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        /* 统计 */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 0.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+        }
+
+        /* 胜利动画 */
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* 响应式 */
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.8rem 1.2rem;
+            }
+            .input-group {
+                flex-direction: column;
+            }
+            h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 背景粒子 -->
+<div class="particles" id="particles"></div>
+
+<!-- 主游戏容器 -->
+<div class="container">
+    <a href="期末大作业.html" class="back-link">← 返回主页</a>
+    <div class="game-icon">🎯</div>
+    <h1>猜数字游戏</h1>
+    <p class="subtitle">HTML · CSS · JavaScript 技能展示</p>
+
+    <div class="range-info">
+        我心里想了一个 <span>1 ~ 100</span> 之间的数字，你猜猜看？
+    </div>
+
+    <div class="input-group">
+        <input type="number" id="guessInput" placeholder="输入你的猜测..." min="1" max="100" autofocus>
+        <button class="btn btn-guess" id="guessBtn">猜！</button>
+    </div>
+
+    <div class="message" id="message"></div>
+
+    <div class="history" id="history"></div>
+
+    <div class="stats">
+        <div class="stat-item">
+            <div class="stat-value" id="attempts">0</div>
+            <div class="stat-label">尝试次数</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value" id="bestScore">-</div>
+            <div class="stat-label">最佳记录</div>
+        </div>
+    </div>
+
+    <button class="btn btn-reset" id="resetBtn">🔄 重新开始</button>
+</div>
+
+<script>
+    (function() {
+        // 游戏状态
+        let targetNumber = Math.floor(Math.random() * 100) + 1;
+        let attempts = 0;
+        let bestScore = localStorage.getItem('guessGameBest') || null;
+        let gameOver = false;
+
+        // DOM 元素
+        const guessInput = document.getElementById('guessInput');
+        const guessBtn = document.getElementById('guessBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const messageEl = document.getElementById('message');
+        const historyEl = document.getElementById('history');
+        const attemptsEl = document.getElementById('attempts');
+        const bestScoreEl = document.getElementById('bestScore');
+
+        // 初始化最佳成绩
+        if (bestScore) {
+            bestScoreEl.textContent = bestScore;
+        }
+
+        // 生成背景粒子
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            const size = Math.random() * 6 + 2;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 4 + 's';
+            particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // 显示消息
+        function showMessage(text, type) {
+            messageEl.textContent = text;
+            messageEl.className = 'message ' + type;
+        }
+
+        // 添加历史标签
+        function addHistoryTag(guess, type) {
+            const tag = document.createElement('span');
+            tag.className = 'history-tag ' + type;
+            tag.textContent = guess;
+            historyEl.appendChild(tag);
+        }
+
+        // 生成彩纸动画
+        function createConfetti() {
+            const colors = ['#e94560', '#f5c518', '#4cff4c', '#4facfe', '#f093fb', '#43e97b', '#ff6b6b'];
+            for (let i = 0; i < 60; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.cssText = `
+                    position: fixed;
+                    pointer-events: none;
+                    z-index: 1000;
+                    width: ${Math.random() * 10 + 6}px;
+                    height: ${Math.random() * 10 + 6}px;
+                    background: ${colors[Math.floor(Math.random() * colors.length)]};
+                    left: ${Math.random() * 100}vw;
+                    top: -20px;
+                    border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+                    animation: confettiFall ${Math.random() * 2 + 2}s ease-out forwards;
+                    animation-delay: ${Math.random() * 0.5}s;
+                `;
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        // 添加 confetti 动画 keyframes
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = `
+            @keyframes confettiFall {
+                0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+                100% { transform: translateY(100vh) rotate(${Math.random() > 0.5 ? '720deg' : '-720deg'}) scale(0.3); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+
+        // 处理猜测
+        function handleGuess() {
+            if (gameOver) return;
+
+            const guess = parseInt(guessInput.value);
+
+            // 验证输入
+            if (isNaN(guess) || guess < 1 || guess > 100) {
+                showMessage('⚠️ 请输入 1 ~ 100 之间的数字', 'error');
+                guessInput.value = '';
+                guessInput.focus();
+                return;
+            }
+
+            attempts++;
+            attemptsEl.textContent = attempts;
+
+            if (guess === targetNumber) {
+                // 猜对了！
+                gameOver = true;
+                showMessage('🎉 太棒了！你猜对了！答案就是 ' + targetNumber + '！', 'success');
+                addHistoryTag(guess, '');
+                guessInput.disabled = true;
+                guessBtn.disabled = true;
+                createConfetti();
+
+                // 更新最佳成绩
+                if (!bestScore || attempts < bestScore) {
+                    bestScore = attempts;
+                    bestScoreEl.textContent = bestScore;
+                    localStorage.setItem('guessGameBest', bestScore);
+                }
+            } else if (guess > targetNumber) {
+                showMessage('📉 太大了！再小一点~', 'hint');
+                addHistoryTag(guess, 'high');
+            } else {
+                showMessage('📈 太小了！再大一点~', 'hint');
+                addHistoryTag(guess, 'low');
+            }
+
+            guessInput.value = '';
+            guessInput.focus();
+        }
+
+        // 重置游戏
+        function resetGame() {
+            targetNumber = Math.floor(Math.random() * 100) + 1;
+            attempts = 0;
+            gameOver = false;
+            guessInput.disabled = false;
+            guessBtn.disabled = false;
+            guessInput.value = '';
+            attemptsEl.textContent = '0';
+            historyEl.innerHTML = '';
+            showMessage('', '');
+            guessInput.focus();
+            // 调试：console.log('新数字:', targetNumber);
+        }
+
+        // 事件监听
+        guessBtn.addEventListener('click', handleGuess);
+        guessInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') handleGuess();
+        });
+        resetBtn.addEventListener('click', resetGame);
+    })();
+</script>
+</body>
+</html>

@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>杨锦瑞 · 个人主页</title>
+    <style>
+        /* ========== CSS Variables ========== */
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #818cf8;
+            --primary-dark: #3730a3;
+            --bg: #f0f2f5;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --text-light: #94a3b8;
+            --border: #e2e8f0;
+            --accent: #06b6d4;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            --shadow: 0 4px 6px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.04);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.08), 0 4px 10px rgba(0,0,0,0.04);
+            --shadow-xl: 0 20px 50px rgba(0,0,0,0.12);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ========== Reset & Base ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            letter-spacing: 0.01em;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ========== Animated Background Dots ========== */
+        .bg-decoration {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.4;
+        }
+
+        .bg-dot {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--primary-light);
+            opacity: 0.15;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .bg-dot:nth-child(1) { width: 300px; height: 300px; top: -100px; left: -80px; animation-delay: 0s; background: #818cf8; }
+        .bg-dot:nth-child(2) { width: 200px; height: 200px; top: 60%; right: -60px; animation-delay: -5s; background: #f472b6; }
+        .bg-dot:nth-child(3) { width: 250px; height: 250px; bottom: -80px; left: 30%; animation-delay: -10s; background: #38bdf8; }
+        .bg-dot:nth-child(4) { width: 150px; height: 150px; top: 30%; left: 50%; animation-delay: -15s; background: #a78bfa; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -30px) scale(1.05); }
+            50% { transform: translate(-20px, 20px) scale(0.95); }
+            75% { transform: translate(20px, 10px) scale(1.02); }
+        }
+
+        /* ========== Layout ========== */
+        .page-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 3rem;
+        }
+
+        /* ========== Header / Hero Card ========== */
+        .hero-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 3rem 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-1);
+        }
+
+        /* Photo */
+        .hero-photo-wrapper {
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .hero-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: var(--shadow-lg);
+            display: block;
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .hero-photo:hover {
+            transform: scale(1.03);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .photo-ring {
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            padding: 8px;
+            background: var(--gradient-1);
+            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #fff calc(100% - 7px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #fff calc(100% - 7px));
+            animation: spin 8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Hero Text */
+        .hero-text {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--gradient-1);
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.3rem 1rem;
+            border-radius: 100px;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-text h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 0.3rem;
+            letter-spacing: 0.02em;
+        }
+
+        .hero-text h1 .wave {
+            display: inline-block;
+            animation: wave 2s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(15deg); }
+            50% { transform: rotate(-5deg); }
+            75% { transform: rotate(10deg); }
+        }
+
+        .hero-text .role {
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .hero-text .school {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .hero-text .bio {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* Hero Stats */
+        .hero-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            text-align: center;
+            padding: 0.5rem 1.2rem;
+            background: #f8fafc;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .hero-stat:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .hero-stat .stat-value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-stat .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            margin-top: 0.1rem;
+        }
+
+        /* ========== Section Cards ========== */
+        .section-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid transparent;
+            transition: border-color var(--transition), box-shadow var(--transition);
+        }
+
+        .section-card:hover {
+            border-color: var(--border);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .section-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .icon-edu { background: var(--gradient-1); }
+        .icon-skills { background: var(--gradient-2); }
+        .icon-contact { background: var(--gradient-3); }
+        .icon-info { background: var(--gradient-4); }
+
+        .section-header h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* ========== Info Grid ========== */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.9rem 1.1rem;
+            background: #f8fafc;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            transition: all var(--transition);
+        }
+
+        .info-item:hover {
+            background: #f1f5f9;
+            transform: translateX(3px);
+        }
+
+        .info-icon {
+            font-size: 1.4rem;
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+            flex-shrink: 0;
+        }
+
+        .info-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .info-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        .info-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+            word-break: break-all;
+        }
+
+        /* ========== Timeline ========== */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary-light), var(--accent));
+            border-radius: 1px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 1.8rem;
+            padding-left: 1.5rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.65rem;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .timeline-item:nth-child(2)::before {
+            background: var(--accent);
+            box-shadow: 0 0 0 3px #67e8f9;
+        }
+
+        .timeline-date {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.2rem;
+            display: inline-block;
+            background: #eef2ff;
+            padding: 0.2rem 0.7rem;
+            border-radius: 100px;
+        }
+
+        .timeline-item:nth-child(2) .timeline-date {
+            color: #0891b2;
+            background: #ecfeff;
+        }
+
+        .timeline-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .timeline-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        /* ========== College Intro ========== */
+        .college-intro {
+            color: var(--text);
+        }
+
+        .college-summary {
+            font-size: 0.95rem;
+            color: #444;
+            line-height: 1.9;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .college-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .college-feature {
+            background: #f8fafc;
+            border-radius: var(--radius-sm);
+            padding: 1.3rem;
+            border: 1px solid var(--border);
+            transition: all var(--transition);
+        }
+
+        .college-feature:hover {
+            background: #fff;
+            box-shadow: var(--shadow);
+            transform: translateY(-2px);
+        }
+
+        .college-feature h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.7rem;
+        }
+
+        .college-feature ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .college-feature ul li {
+            position: relative;
+            padding-left: 1.2rem;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .college-feature ul li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary-light);
+            font-weight: bold;
+        }
+
+        /* ========== Skills ========== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+        }
+
+        .skill-card {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            background: #f8fafc;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            transition: all var(--transition);
+            cursor: default;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .skill-card .skill-emoji {
+            font-size: 2.2rem;
+            margin-bottom: 0.6rem;
+            display: block;
+            transition: transform var(--transition);
+        }
+
+        .skill-card:hover .skill-emoji {
+            transform: scale(1.2);
+        }
+
+        .skill-card .skill-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        .skill-card .skill-bar-bg {
+            margin-top: 0.6rem;
+            height: 5px;
+            background: #e2e8f0;
+            border-radius: 100px;
+            overflow: hidden;
+        }
+
+        .skill-card .skill-bar-fill {
+            height: 100%;
+            border-radius: 100px;
+            background: var(--gradient-1);
+            transition: width 1s ease;
+        }
+
+        .skill-card:nth-child(2) .skill-bar-fill { background: var(--gradient-2); }
+        .skill-card:nth-child(3) .skill-bar-fill { background: var(--gradient-3); }
+        .skill-card:nth-child(4) .skill-bar-fill { background: var(--gradient-4); }
+        .skill-card:nth-child(5) .skill-bar-fill { background: var(--gradient-1); }
+        .skill-card:nth-child(6) .skill-bar-fill { background: var(--gradient-2); }
+
+        /* Skill Demo Link */
+        .skill-demo-link {
+            display: inline-block;
+            margin-top: 0.55rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 100px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: #eef2ff;
+            text-decoration: none;
+            transition: all var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .skill-demo-link:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(79,70,229,0.3);
+        }
+
+        .skill-card:nth-child(3) .skill-demo-link {
+            color: #0891b2;
+            background: #ecfeff;
+        }
+
+        .skill-card:nth-child(3) .skill-demo-link:hover {
+            background: #0891b2;
+            color: #fff;
+        }
+
+        .skill-card:nth-child(6) .skill-demo-link {
+            color: #c026d3;
+            background: #fdf4ff;
+        }
+
+        .skill-card:nth-child(6) .skill-demo-link:hover {
+            background: #c026d3;
+            color: #fff;
+        }
+
+        /* ========== Inline Links ========== */
+        .link-external {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px dashed var(--primary-light);
+            transition: all var(--transition);
+            cursor: pointer;
+        }
+
+        .link-external:hover {
+            color: var(--primary-dark);
+            border-bottom-style: solid;
+        }
+
+        .link-external::after {
+            content: ' 🔗';
+            font-size: 0.7rem;
+            opacity: 0;
+            transition: opacity var(--transition);
+        }
+
+        .link-external:hover::after {
+            opacity: 1;
+        }
+
+        /* ========== Contact ========== */
+        .contact-wrapper {
+            display: flex;
+            gap: 2rem;
+            align-items: stretch;
+            flex-wrap: wrap;
+        }
+
+        .contact-left {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.8rem;
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.1rem;
+            background: #f8fafc;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            transition: all var(--transition);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .contact-card:hover {
+            background: #fff;
+            box-shadow: var(--shadow);
+            transform: translateY(-2px);
+        }
+
+        .contact-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            color: #fff;
+        }
+
+        .contact-icon-box.c1 { background: var(--gradient-1); }
+        .contact-icon-box.c2 { background: var(--gradient-2); }
+        .contact-icon-box.c3 { background: var(--gradient-3); }
+        .contact-icon-box.c4 { background: var(--gradient-4); }
+        .contact-icon-box.c5 { background: linear-gradient(135deg, #f6d365 0%, #fda085 100%); }
+        .contact-icon-box.c6 { background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%); }
+
+        .contact-detail {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .contact-detail .contact-label {
+            font-size: 0.72rem;
+            color: var(--text-light);
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+
+        .contact-detail .contact-value {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text);
+            word-break: break-all;
+        }
+
+        /* QR Code Box */
+        .contact-right {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            padding: 1.5rem 1.8rem;
+            min-width: 200px;
+            transition: all var(--transition);
+        }
+
+        .contact-right:hover {
+            box-shadow: var(--shadow);
+            border-color: #d0d5dd;
+        }
+
+        .qr-box {
+            text-align: center;
+        }
+
+        .qr-box img {
+            width: 160px;
+            height: 160px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: #fff;
+            padding: 6px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .qr-box .qr-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text);
+            margin: 0.6rem 0 0.2rem;
+        }
+
+        .qr-box .qr-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .qr-box .qr-id {
+            display: inline-block;
+            margin-top: 0.4rem;
+            background: #eef2ff;
+            color: var(--primary);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.2rem 0.7rem;
+            border-radius: 100px;
+        }
+
+        .virtual-badge {
+            display: inline-block;
+            font-size: 0.65rem;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 0.1rem 0.45rem;
+            border-radius: 100px;
+            margin-left: 0.35rem;
+            font-weight: 500;
+            vertical-align: middle;
+        }
+
+        /* ========== Footer ========== */
+        .page-footer {
+            text-align: center;
+            padding: 2rem 0 1rem;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .page-footer .footer-line {
+            display: inline-block;
+        }
+
+        .footer-dot {
+            display: inline-block;
+            width: 4px;
+            height: 4px;
+            background: var(--primary-light);
+            border-radius: 50%;
+            margin: 0 0.6rem;
+            vertical-align: middle;
+        }
+
+        /* ========== Back to Top Button ========== */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 46px;
+            height: 46px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--primary);
+            font-size: 1.2rem;
+            z-index: 50;
+            transition: all var(--transition);
+            border: 1px solid var(--border);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-xl);
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 768px) {
+            .hero-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem 1.5rem;
+            }
+
+            .hero-photo {
+                width: 160px;
+                height: 160px;
+            }
+
+            .photo-ring {
+                inset: -6px;
+                padding: 6px;
+                -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #fff calc(100% - 5px));
+                mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #fff calc(100% - 5px));
+            }
+
+            .hero-text h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .section-card {
+                padding: 1.5rem;
+            }
+
+            .info-grid,
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-wrapper {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .contact-right {
+                flex-direction: row;
+                gap: 1.5rem;
+                justify-content: center;
+                padding: 1.2rem;
+            }
+
+            .back-to-top {
+                bottom: 1.2rem;
+                right: 1.2rem;
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        /* ========== Print Styles ========== */
+        @media print {
+            .bg-decoration,
+            .back-to-top {
+                display: none;
+            }
+
+            body {
+                background: #fff;
+            }
+
+            .section-card,
+            .hero-card {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ========== Background Decoration ========== -->
+<div class="bg-decoration">
+    <div class="bg-dot"></div>
+    <div class="bg-dot"></div>
+    <div class="bg-dot"></div>
+    <div class="bg-dot"></div>
+</div>
+
+<!-- ========== Main Container ========== -->
+<div class="page-wrapper">
+
+    <!-- ── Hero / About Section ── -->
+    <section class="hero-card" id="about">
+        <div class="hero-photo-wrapper">
+            <div class="photo-ring"></div>
+            <img
+                class="hero-photo"
+                src="4065a4d82995c895e959faf851987e8.jpg"
+                alt="杨锦瑞的个人照片"
+                onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%23e2e8f0%22 rx=%22100%22/><text x=%22100%22 y=%22105%22 text-anchor=%22middle%22 fill=%22%2394a3b8%22 font-size=%2216%22 font-family=%22sans-serif%22>照片</text></svg>';">
+        </div>
+
+        <div class="hero-text">
+            <span class="hero-badge">🎓 数据科学与大数据技术</span>
+            <h1>杨锦瑞 <span class="wave">👋</span></h1>
+            <p class="role">数据科学与大数据技术专业 · 本科生</p>
+            <p class="school">
+                🏫 <a href="https://www.kmu.edu.cn/" target="_blank" class="link-external" title="访问昆明学院官网">昆明学院</a> · <a href="https://xxjs.kmu.edu.cn/index.htm" target="_blank" class="link-external" title="访问信息工程学院官网">信息工程学院</a><br>
+                📅 2023 ~ 2027 届
+            </p>
+            <p class="bio">
+                热爱数据科学与技术，对大数据处理、数据挖掘与可视化充满热情。
+                积极学习移动应用开发与Web前端技术，致力于用技术驱动创新，
+                用数据洞察世界。
+            </p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="stat-value">2023</div>
+                    <div class="stat-label">入学年份</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="stat-value">2027</div>
+                    <div class="stat-label">毕业年份</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="stat-value">4年</div>
+                    <div class="stat-label">本科阶段</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Basic Info Section ── -->
+    <section class="section-card" id="info">
+        <div class="section-header">
+            <div class="section-icon icon-info">📋</div>
+            <h2>基本信息</h2>
+        </div>
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-icon">👤</div>
+                <div class="info-content">
+                    <div class="info-label">姓名</div>
+                    <div class="info-value">杨锦瑞</div>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">🏫</div>
+                <div class="info-content">
+                    <div class="info-label">学校</div>
+                    <div class="info-value"><a href="https://www.kmu.edu.cn/" target="_blank" class="link-external" title="访问昆明学院官网">昆明学院</a></div>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">🏛️</div>
+                <div class="info-content">
+                    <div class="info-label">学院</div>
+                    <div class="info-value"><a href="https://xxjs.kmu.edu.cn/index.htm" target="_blank" class="link-external" title="访问信息工程学院官网">信息工程学院</a></div>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">📖</div>
+                <div class="info-content">
+                    <div class="info-label">专业</div>
+                    <div class="info-value">数据科学与大数据技术</div>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">📅</div>
+                <div class="info-content">
+                    <div class="info-label">入学年份</div>
+                    <div class="info-value">2023年</div>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">🎓</div>
+                <div class="info-content">
+                    <div class="info-label">毕业年份</div>
+                    <div class="info-value">2027年（预计）</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Education Section ── -->
+    <section class="section-card" id="education">
+        <div class="section-header">
+            <div class="section-icon icon-edu">🎓</div>
+            <h2>教育经历</h2>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="timeline-date">2023 — 2027（在读）</span>
+                <div class="timeline-title"><a href="https://www.kmu.edu.cn/" target="_blank" class="link-external" title="访问昆明学院官网">昆明学院</a> · <a href="https://xxjs.kmu.edu.cn/index.htm" target="_blank" class="link-external" title="访问信息工程学院官网">信息工程学院</a></div>
+                <div class="timeline-desc">
+                    数据科学与大数据技术专业 本科<br>
+                    主修课程：数据结构、Python程序设计、数据库原理、大数据技术、数据挖掘、数据可视化、移动应用开发、Web前端开发
+                </div>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-date">2020 — 2023</span>
+                <div class="timeline-title">高中阶段</div>
+                <div class="timeline-desc">理科方向，通过高考考入昆明学院信息工程学院</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── 信息工程学院简介 ── -->
+    <section class="section-card" id="college">
+        <div class="section-header">
+            <div class="section-icon icon-edu">🏛️</div>
+            <h2>信息工程学院简介</h2>
+            <a href="https://xxjs.kmu.edu.cn/index.htm" target="_blank" class="link-external" style="margin-left:auto;font-size:0.85rem;" title="访问信息工程学院官网">访问官网 →</a>
+        </div>
+        <div class="college-intro">
+            <p class="college-summary">
+                昆明学院<strong>信息工程学院</strong>是该校工科优势学院，前身为2008年合并组建的计算机与网络技术系，2019年更名，2021年获<strong>电子信息硕士点</strong>，2023年成为全国首批工信部<strong>"大数据应用"专精特新产业学院</strong>。定位应用型新工科，对接云南数字经济，在校学生1400余人（洋浦校区）。
+            </p>
+            <div class="college-grid">
+                <div class="college-feature">
+                    <h4>🎓 专业与师资</h4>
+                    <ul>
+                        <li><strong>硕士：</strong>电子信息（智能物流、跨境金融、AI 方向）</li>
+                        <li><strong>本科4个：</strong>物联网工程（省一流）、计算机科学与技术、软件工程、数据科学与大数据技术</li>
+                        <li><strong>教职工55人</strong>（博士36%、高职称51%），含省津贴专家、兴滇英才等</li>
+                        <li>李正强专家工作站、省智能物流重点实验室等<strong>6个省市级平台</strong></li>
+                    </ul>
+                </div>
+                <div class="college-feature">
+                    <h4>📚 教学与实践</h4>
+                    <ul>
+                        <li>"树形"课程体系（主干4大课程群 + 分支智能数据标注等）</li>
+                        <li><strong>4年实训：</strong>大一企业参观 → 大二项目 → 大三产教联合 → 大四顶岗</li>
+                        <li>与<strong>华为、南天信息</strong>等建虚实平台</li>
+                        <li>获全国数模竞赛一等奖、AI咖啡豆缺陷检测顶刊成果</li>
+                    </ul>
+                </div>
+                <div class="college-feature">
+                    <h4>🏆 成果与就业</h4>
+                    <ul>
+                        <li>科研获<strong>省科技进步一等奖、电力创新一等奖</strong></li>
+                        <li>学生获省优秀大学生、最美昆院人</li>
+                        <li><strong>就业率超95%</strong>，去向华为、中软、云南电网及考研升学</li>
+                    </ul>
+                </div>
+                <div class="college-feature">
+                    <h4>🏠 生活提示</h4>
+                    <ul>
+                        <li>宿舍四/六人间（洋浦校区）</li>
+                        <li>图书馆四楼南靠窗插座足</li>
+                        <li>早课穿银杏广场省3分钟</li>
+                        <li>公共课在昆师路校区，专业课洋浦，实验室24h开放</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Skills Section ── -->
+    <section class="section-card" id="skills">
+        <div class="section-header">
+            <div class="section-icon icon-skills">💡</div>
+            <h2>技能专长</h2>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <span class="skill-emoji">📊</span>
+                <div class="skill-name">数据分析</div>
+                <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:85%"></div></div>
+            </div>
+            <div class="skill-card">
+                <span class="skill-emoji">🐍</span>
+                <div class="skill-name">Python</div>
+                <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div>
+            </div>
+            <div class="skill-card">
+                <span class="skill-emoji">🌐</span>
+                <div class="skill-name">HTML/CSS/JS</div>
+                <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:75%"></div></div>
+                <a href="guess-number-game.html" target="_blank" class="skill-demo-link">🎯 猜数字游戏</a>
+            </div>
+            <div class="skill-card">
+                <span class="skill-emoji">📱</span>
+                <div class="skill-name">移动应用开发</div>
+                <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:70%"></div></div>
+            </div>
+            <div class="skill-card">
+                <span class="skill-emoji">🗄️</span>
+                <div class="skill-name">数据库</div>
+                <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:78%"></div></div>
+            </div>
+            <div class="skill-card">
+                <span class="skill-emoji">📈</span>
+                <div class="skill-name">数据可视化</div>
+                <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:72%"></div></div>
+                <a href="data-visualization-demo.html" target="_blank" class="skill-demo-link">📊 交互式图表</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Contact Section ── -->
+    <section class="section-card" id="contact">
+        <div class="section-header">
+            <div class="section-icon icon-contact">📬</div>
+            <h2>联系方式</h2>
+        </div>
+        <div class="contact-wrapper">
+            <!-- 左侧：联系信息卡片 -->
+            <div class="contact-left">
+                <div class="contact-grid">
+                    <a href="https://www.kmu.edu.cn/" target="_blank" class="contact-card" title="访问昆明学院官网">
+                        <div class="contact-icon-box c1">🏫</div>
+                        <div class="contact-detail">
+                            <div class="contact-label">学校</div>
+                            <div class="contact-value">昆明学院 🔗</div>
+                        </div>
+                    </a>
+                    <a href="https://xxjs.kmu.edu.cn/index.htm" target="_blank" class="contact-card" title="访问信息工程学院官网">
+                        <div class="contact-icon-box c2">🏛️</div>
+                        <div class="contact-detail">
+                            <div class="contact-label">学院</div>
+                            <div class="contact-value">信息工程学院 🔗</div>
+                        </div>
+                    </a>
+                    <div class="contact-card">
+                        <div class="contact-icon-box c5">📱</div>
+                        <div class="contact-detail">
+                            <div class="contact-label">电话<span class="virtual-badge">虚拟</span></div>
+                            <div class="contact-value">138-8888-6666</div>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon-box c6">💬</div>
+                        <div class="contact-detail">
+                            <div class="contact-label">微信<span class="virtual-badge">虚拟</span></div>
+                            <div class="contact-value">yang_jinrui_2023</div>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon-box c3">📧</div>
+                        <div class="contact-detail">
+                            <div class="contact-label">邮箱<span class="virtual-badge">虚拟</span></div>
+                            <div class="contact-value">yangjinrui@kmu.edu.cn</div>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon-box c4">🐧</div>
+                        <div class="contact-detail">
+                            <div class="contact-label">QQ<span class="virtual-badge">虚拟</span></div>
+                            <div class="contact-value">1023456789</div>
+                        </div>
+                    </div>
+                    <a href="https://cn.bing.com/maps/search?name=%E6%98%86%E6%98%8E%E5%AD%A6%E9%99%A2%28%E6%B4%8B%E6%B5%A6%E6%A0%A1%E5%8C%BA%29-%E5%8D%97%E9%97%A8&trfc=&mepi=0%7E%7EEmbedded%7ELargeMapLink&FORM=MPSRPL&style=r&q=%E6%98%86%E6%98%8E%E5%AD%A6%E9%99%A2%28%E6%B4%8B%E6%B5%A6%E6%A0%A1%E5%8C%BA%29-%E5%8D%97%E9%97%A8&ss=id.ypid%3AYNCNRN702NavInfo5021427&ppois=24.970890045166016_102.7992935180664_%E6%98%86%E6%98%8E%E5%AD%A6%E9%99%A2%28%E6%B4%8B%E6%B5%A6%E6%A0%A1%E5%8C%BA%29-%E5%8D%97%E9%97%A8&cp=n4vn04sjzyd9&lvl=15" target="_blank" class="contact-card" title="在Bing地图中查看位置">
+                        <div class="contact-icon-box c4">📍</div>
+                        <div class="contact-detail">
+                            <div class="contact-label">地址</div>
+                            <div class="contact-value">昆明经济技术开发区浦新路2号 🔗</div>
+                        </div>
+                    </a>
+                    <div class="contact-card">
+                        <div class="contact-icon-box c5">📖</div>
+                        <div class="contact-detail">
+                            <div class="contact-label">专业</div>
+                            <div class="contact-value">数据科学与大数据技术</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- 右侧：微信二维码 -->
+            <div class="contact-right">
+                <div class="qr-box">
+                    <img id="qrcode-img"
+                         src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=WECHAT:yang_jinrui_2023%0A杨锦瑞%0A昆明学院 信息工程学院%0A数据科学与大数据技术"
+                         alt="微信二维码"
+                         onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22><rect width=%22160%22 height=%22160%22 fill=%22%23f5f5f5%22 rx=%228%22/><text x=%2280%22 y=%2285%22 text-anchor=%22middle%22 fill=%22%23999%22 font-size=%2213%22 font-family=%22sans-serif%22>微信二维码</text><text x=%2280%22 y=%22105%22 text-anchor=%22middle%22 fill=%22%23999%22 font-size=%2210%22 font-family=%22sans-serif%22>yang_jinrui_2023</text></svg>';">
+                    <p class="qr-title">📱 微信扫码添加</p>
+                    <p class="qr-subtitle">扫一扫，加我微信好友</p>
+                    <span class="qr-id">微信号：yang_jinrui_2023</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Footer ── -->
+    <footer class="page-footer">
+        <span class="footer-line">© 2026 杨锦瑞</span>
+        <span class="footer-dot"></span>
+        <span class="footer-line"><a href="https://www.kmu.edu.cn/" target="_blank" style="color:var(--primary);text-decoration:none;">昆明学院</a> <a href="https://xxjs.kmu.edu.cn/index.htm" target="_blank" style="color:var(--primary);text-decoration:none;">信息工程学院</a></span>
+        <span class="footer-dot"></span>
+        <span class="footer-line">数据科学与大数据技术 2023~2027届</span>
+    </footer>
+
+</div>
+
+<!-- ── Back to Top ── -->
+<a href="#about" class="back-to-top" title="返回顶部">↑</a>
+
+</body>
+</html>
